@@ -228,6 +228,9 @@ Any of them is passed as :py:data:`~picmistandard.PICMI_AnyLayout` to ``Simulati
 
 Other operations related to particles:
 
+.. autopydantic_model:: pywarpx.picmi.BackgroundStoppingCollisions
+    :inherited-members: BaseModel
+
 .. autopydantic_model:: pywarpx.picmi.CoulombCollisions
     :inherited-members: BaseModel
 

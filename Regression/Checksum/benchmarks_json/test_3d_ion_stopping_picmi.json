@@ -1,0 +1,66 @@
+{
+  "ions1": {
+    "particle_momentum_x": 3.4597415522247494e-22,
+    "particle_momentum_y": 3.4597415522247494e-22,
+    "particle_momentum_z": 3.4597415522247494e-22,
+    "particle_position_x": 0.0006982811199292831,
+    "particle_position_y": 0.0006982811199292831,
+    "particle_position_z": 0.0006982811199292831,
+    "particle_weight": 4.0
+  },
+  "ions2": {
+    "particle_momentum_x": 9.14774197102563e-22,
+    "particle_momentum_y": 0.0,
+    "particle_momentum_z": 0.0,
+    "particle_position_x": 0.4000098461963144,
+    "particle_position_y": 0.4,
+    "particle_position_z": 0.0,
+    "particle_weight": 4.0
+  },
+  "ions3": {
+    "particle_momentum_x": 6.941146278104282e-22,
+    "particle_momentum_y": 6.941146278104282e-22,
+    "particle_momentum_z": 6.941146278104282e-22,
+    "particle_position_x": 0.00034974119180514293,
+    "particle_position_y": 0.00034974119180514293,
+    "particle_position_z": 0.00034974119180514293,
+    "particle_weight": 4.0
+  },
+  "ions4": {
+    "particle_momentum_x": 1.8473755136577112e-21,
+    "particle_momentum_y": 0.0,
+    "particle_momentum_z": 0.0,
+    "particle_position_x": 0.4000010324931099,
+    "particle_position_y": 0.4,
+    "particle_position_z": 0.0,
+    "particle_weight": 4.0
+  },
+  "ions5": {
+    "particle_momentum_x": 3.4541692819680745e-22,
+    "particle_momentum_y": 3.4541692819680745e-22,
+    "particle_momentum_z": 3.4541692819680745e-22,
+    "particle_position_x": 0.0006976627670526351,
+    "particle_position_y": 0.0006976627670526351,
+    "particle_position_z": 0.0006976627670526351,
+    "particle_weight": 4.0
+  },
+  "ions6": {
+    "particle_momentum_x": 3.4603243727819397e-22,
+    "particle_momentum_y": 3.4603243727819397e-22,
+    "particle_momentum_z": 3.4603243727819397e-22,
+    "particle_position_x": 0.0006983457985686508,
+    "particle_position_y": 0.0006983457985686508,
+    "particle_position_z": 0.0006983457985686508,
+    "particle_weight": 4.0
+  },
+  "ions7": {
+    "particle_momentum_x": 6.94306360662436e-22,
+    "particle_momentum_y": 6.94306360662436e-22,
+    "particle_momentum_z": 6.94306360662436e-22,
+    "particle_position_x": 0.00034979429093423174,
+    "particle_position_y": 0.00034979429093423174,
+    "particle_position_z": 0.00034979429093423174,
+    "particle_weight": 4.0
+  },
+  "lev=0": {}
+}

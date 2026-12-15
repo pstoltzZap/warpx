@@ -10,3 +10,13 @@ add_warpx_test(
     "analysis_default_regression.py --path diags/diag1000010"  # checksum
     OFF  # dependency
 )
+
+add_warpx_test(
+    test_3d_ion_stopping_picmi  # name
+    3  # dims
+    1  # nprocs
+    inputs_test_3d_ion_stopping_picmi.py  # inputs
+    "analysis.py diags/diag1000010"  # analysis
+    "analysis_default_regression.py --path diags/diag1000010"  # checksum
+    OFF  # dependency
+)

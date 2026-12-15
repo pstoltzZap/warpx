@@ -3319,6 +3319,94 @@ class MCCCollisions(CollisionBase):
                 collision.add_new_attr(process + "_" + key, val)
 
 
+class BackgroundStoppingCollisions(CollisionBase):
+    """
+    Custom class to handle setup of the slowing of ions by collisions with a
+    fixed background of electrons or ions in WarpX (``background_stopping``).
+    The background is not represented by particles and is not modified.
+    If collision initialization is added to picmistandard this can be changed
+    to inherit that functionality.
+    """
+
+    species: Species = Field(description="The species that is slowed down")
+    background_type: Literal["electrons", "ions"] = Field(
+        description="The type of the background particles."
+    )
+    background_density: float | str = Field(
+        description="The density of the background, in m^-3. A string expression as a function of (x, y, z, t) can be used."
+    )
+    background_temperature: float | str = Field(
+        description="The temperature of the background, in Kelvin. A string expression as a function of (x, y, z, t) can be used."
+    )
+    background_mass: float | None = Field(
+        default=None,
+        description="The mass of the background particles, in kg. Required when background_type is 'ions'; defaults to the electron mass when it is 'electrons'.",
+    )
+    background_charge_state: float | None = Field(
+        default=None,
+        description="The charge state of the background ions. Required when background_type is 'ions'.",
+    )
+    CoulombLog: float | None = Field(
+        default=None,
+        gt=0.0,
+        description="Fixed value of the Coulomb logarithm. If not supplied, it is computed for each particle from the local background conditions.",
+    )
+    use_chandrasekhar: bool | None = Field(
+        default=None,
+        description="If true, use the full Chandrasekhar energy relaxation rate instead of the asymptotic Goldston and Rutherford formulas. Defaults to False.",
+    )
+    ndt_supercycle: int | None = Field(
+        default=None,
+        ge=1,
+        description="Run collision once every ndt_supercycle PIC time steps (dt_collision = ndt_supercycle * dt_PIC). Mutually exclusive with ndt_subcycle. Default is 1.",
+    )
+    ndt_subcycle: int | None = Field(
+        default=None,
+        ge=1,
+        description="Run collision ndt_subcycle times per PIC time step (dt_collision = dt_PIC / ndt_subcycle). Mutually exclusive with ndt_supercycle.",
+    )
+    start_step: int | None = Field(
+        default=None,
+        ge=0,
+        description="First PIC time step on which the collision is applied. With ndt_supercycle, this acts as an offset: the collision runs on steps start_step, start_step + ndt_supercycle, start_step + 2*ndt_supercycle, ... Default is 0.",
+    )
+
+    @model_validator(mode="after")
+    def _check_ion_background(self):
+        if self.background_type == "ions" and (
+            self.background_mass is None or self.background_charge_state is None
+        ):
+            raise ValueError(
+                "background_mass and background_charge_state are required when background_type is 'ions'"
+            )
+        return self
+
+    def collision_initialize_inputs(self):
+        collision = pywarpx.Collisions.newcollision(self.name)
+        collision.type = "background_stopping"
+        collision.species = self.species.name
+        collision.background_type = self.background_type
+        if isinstance(self.background_density, str):
+            collision.__setattr__(
+                "background_density(x,y,z,t)", self.background_density
+            )
+        else:
+            collision.background_density = self.background_density
+        if isinstance(self.background_temperature, str):
+            collision.__setattr__(
+                "background_temperature(x,y,z,t)", self.background_temperature
+            )
+        else:
+            collision.background_temperature = self.background_temperature
+        collision.background_mass = self.background_mass
+        collision.background_charge_state = self.background_charge_state
+        collision.CoulombLog = self.CoulombLog
+        collision.use_chandrasekhar = self.use_chandrasekhar
+        collision.ndt_supercycle = self.ndt_supercycle
+        collision.ndt_subcycle = self.ndt_subcycle
+        collision.start_step = self.start_step
+
+
 class DSMCCollisions(CollisionBase):
     """
     Custom class to handle setup of DSMC collisions in WarpX. If collision
